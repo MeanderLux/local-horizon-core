@@ -12,7 +12,7 @@ Covers:
 
 import pytest
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from lh_core.taint_graph import (
     create_schema,
@@ -35,7 +35,7 @@ def conn():
 
 def iso(offset_minutes: int = 0) -> str:
     """Return an ISO timestamp with optional offset from now."""
-    dt = datetime.utcnow() + timedelta(minutes=offset_minutes)
+    dt = datetime.now(timezone.utc) + timedelta(minutes=offset_minutes)
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 

@@ -15,7 +15,7 @@ Covers:
 import pytest
 import sqlite3
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from lh_core.broker import (
     Broker,
@@ -46,7 +46,7 @@ def broker(conn):
 
 
 def iso(offset_minutes: int = 0) -> str:
-    dt = datetime.utcnow() + timedelta(minutes=offset_minutes)
+    dt = datetime.now(timezone.utc) + timedelta(minutes=offset_minutes)
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
